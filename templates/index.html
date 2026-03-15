@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LaTeX Snippet Copier</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --surface: #141418;
+      --border: #2a2a35;
+      --accent: #c8f04a;
+      --accent-dim: #9db83a;
+      --text: #e8e8ec;
+      --muted: #6a6a7a;
+      --code-bg: #0a0a0c;
+      --radius: 10px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent-dim);
+      box-shadow: 0 0 20px rgba(200, 240, 74, 0.06);
+    }
+
+    .card-header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .snippet-num {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: #1e1e26;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      padding: 1rem;
+      overflow-x: auto;
+      flex: 1;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .code-block::-webkit-scrollbar { width: 4px; height: 4px; }
+    .code-block::-webkit-scrollbar-track { background: transparent; }
+    .code-block::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      line-height: 1.7;
+      color: #b0b8cc;
+      white-space: pre;
+    }
+
+    /* Basic LaTeX syntax highlighting */
+    pre .cmd  { color: #c8f04a; }
+    pre .brace { color: #888; }
+    pre .comment { color: #555; font-style: italic; }
+
+    .copy-btn {
+      display: block;
+      width: 100%;
+      padding: 0.7rem;
+      background: #1a1a22;
+      border: none;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #0d0d0f;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      color: #0d0d0f;
+      font-weight: 700;
+    }
+
+    /* Hidden textarea for clipboard fallback */
+    .hidden-text {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>LaTeX Snippets</h1>
+  <p>Click any button to copy the snippet to clipboard</p>
+</header>
+
+<div class="grid">
+
+  <!-- SNIPPET 1 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">Fancy Header / Footer</span>
+      <span class="snippet-num">#1</span>
+    </div>
+    <div class="code-block">
+      <pre id="code1">\documentclass{article}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{1GA24CS150}
+\fancyhead[C]{first latex program}
+\fancyfoot[L]{GAT}
+\fancyfoot[R]{PAGE \thepage}
+\begin{document}
+\thispagestyle{fancy}
+\section{interoduction}
+dghjskdhfvdsjkdhfdjskadjhvfdjskajdhfdjsk
+\section{conclustion}
+esrdtfyghklj
+\end{document}</pre>
+    </div>
+    <button class="copy-btn" onclick="copyCode('code1', this)">⎘ Copy Snippet</button>
+  </div>
+
+  <!-- SNIPPET 2 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">Simple Abstract</span>
+      <span class="snippet-num">#2</span>
+    </div>
+    <div class="code-block">
+      <pre id="code2">\documentclass{article}
+\title{Simple Abstract}
+\author{Mohammed Muaaviya\\
+GAT\\
+4C\\
+}
+\date{\today}
+\begin{document}
+\thispagestyle{empty}
+\maketitle
+\section*{ABSTRACT}
+hfkvbjfdbjvdkvb
+\end{document}</pre>
+    </div>
+    <button class="copy-btn" onclick="copyCode('code2', this)">⎘ Copy Snippet</button>
+  </div>
+
+  <!-- SNIPPET 3 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">Project Title Page</span>
+      <span class="snippet-num">#3</span>
+    </div>
+    <div class="code-block">
+      <pre id="code3">\documentclass[12pt]{report}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{titling}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+
+\textbf{\large VISVESVARAYA TECHNOLOGICAL UNIVERSITY}\\
+\textbf{BELAGAVI – 590018}
+
+\vspace{1cm}
+\includegraphics[width=4cm]{vtulogo.png}
+
+\vspace{1cm}
+
+\textbf{\Large PROJECT REPORT}\\
+\vspace{0.3cm}
+\textbf{ON}\\
+\vspace{0.3cm}
+\textbf{\Large \textcolor{blue} {"TITLE OF THE PROJECT"}}
+
+\vspace{1cm}
+
+Submitted in partial fulfillment of the requirements
+for the award of the degree of
+
+\vspace{0.3cm}
+
+\textbf{\large BACHELOR OF ENGINEERING}\\
+\vspace{0.3cm}
+IN\\
+\vspace{0.3cm}
+\textbf{\textcolor{red}{COMPUTER SCIENCE AND ENGINEERING}}
+
+\vspace{0.5cm}
+
+Submitted by
+
+\vspace{0.5cm}
+
+\textbf{Saayem}\\
+USN: 1GA24CS151
+\vspace{0.8cm}
+
+Under the guidance of\\
+\vspace{0.3cm}
+\textbf{Thejaswini AM}\\
+Assistant professor
+
+\vspace{1cm}
+\includegraphics[width=3cm]{newcollegelogo.png}
+
+\vfill
+
+Department of Computer Science and Engineering\\
+Global Academy Of Technology\\
+Academic Year 2025--2026
+
+\end{center}
+
+\end{document}</pre>
+    </div>
+    <button class="copy-btn" onclick="copyCode('code3', this)">⎘ Copy Snippet</button>
+  </div>
+
+  <!-- SNIPPET 4 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">Certificate Page</span>
+      <span class="snippet-num">#4</span>
+    </div>
+    <div class="code-block">
+      <pre id="code4">\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large \textbf{GLOBAL ACADEMY OF TECHNOLOGY}}\\[4pt]
+{\small (Autonomous Institute, Affiliated to VTU, Belagavi)}\\
+{\small Rajarajeshwarinagar, Bengaluru - 560 098}\\
+\vspace{0.5cm}
+{\large \textbf{Department of Computer Science and Engineering}}\\
+\vspace{1cm}
+\includegraphics[width=3cm]{newcollegelogo.png}\\
+\vspace{1cm}
+{\Large \textbf{CERTIFICATE}}
+\end{center}
+\vspace{0.5cm}
+\onehalfspacing
+Certified that the Mini Project entitled
+``\textbf{Mini Project Title}''
+carried out by \textbf{Saayem},
+bearing USN \textbf{1GA24CS151}
+of Global Academy of Technology, is a bonafide
+work submitted in partial fulfillment for the
+award of the degree of the
+\textbf{BACHELOR OF ENGINEERING}
+in Computer Science and Engineering
+from Visvesvaraya Technological University,
+Belagavi during the year 2025--2026.
+It is certified that all the corrections/suggestions
+indicated for Internal Assessment have been
+incorporated in the Report submitted to the
+department. The Project report has been approved
+as it satisfies the academic requirements in
+respect of the project work prescribed for the
+said Degree.\\
+\vspace{5cm}
+\noindent
+\begin{minipage}{0.45\textwidth}
+\centering
+\vspace{3cm}
+Signature of the Guide
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\vspace{3cm}
+Signature of the HoD
+\end{minipage}
+\end{document}</pre>
+    </div>
+    <button class="copy-btn" onclick="copyCode('code4', this)">⎘ Copy Snippet</button>
+  </div>
+
+  <!-- SNIPPET 5 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">Student Marks Table</span>
+      <span class="snippet-num">#5</span>
+    </div>
+    <div class="code-block">
+      <pre id="code5">\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{multirow}
+\begin{document}
+\begin{center}
+\textbf{\Large Student Marks Table}
+\end{center}
+\vspace{0.5cm}
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Sl. No}} &
+\multirow{2}{*}{\textbf{USN}} &
+\multirow{2}{*}{\textbf{Student Name}} &
+\multicolumn{3}{c|}{\textbf{Marks}} \\
+\cline{4-6}
+& & & \textbf{Subject 1}
+      & \textbf{Subject 2}
+      & \textbf{Subject 3} \\
+\hline
+1 & 1GA24CS151 & Saayem  & 89 & 60 & 90 \\
+\hline
+2 & 1GA24CS150 & Jason   & 78 & 45 & 48 \\
+\hline
+3 & 1GA24CS147 & Francis & 67 & 55 & 59 \\
+\hline
+\end{tabular}
+\caption{Student Marks Details}
+\end{table}
+\end{document}</pre>
+    </div>
+    <button class="copy-btn" onclick="copyCode('code5', this)">⎘ Copy Snippet</button>
+  </div>
+
+  <!-- SNIPPET 6 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-label">Side-by-Side Figures</span>
+      <span class="snippet-num">#6</span>
+    </div>
+    <div class="code-block">
+      <pre id="code6">\documentclass{article}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\begin{document}
+\begin{center}
+\section*{\textbf{Side by side Figures Examples}}
+\end{center}
+\begin{figure}[h]
+\centering
+\begin{subfigure}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth]{nyc.PNG}
+\caption{First Image}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth]{nyc.PNG}
+\caption{Second Image}
+\end{subfigure}
+\caption{Side by Side Images using Subfigure}
+\end{figure}
+\end{document}</pre>
+    </div>
+    <button class="copy-btn" onclick="copyCode('code6', this)">⎘ Copy Snippet</button>
+  </div>
+
+</div>
+
+<!-- Hidden textarea for clipboard fallback -->
+<textarea class="hidden-text" id="clipboard-helper"></textarea>
+
+<script>
+  function copyCode(id, btn) {
+    const text = document.getElementById(id).innerText;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showCopied(btn));
+    } else {
+      // Fallback for non-https
+      const ta = document.getElementById('clipboard-helper');
+      ta.value = text;
+      ta.select();
+      document.execCommand('copy');
+      showCopied(btn);
+    }
+  }
+
+  function showCopied(btn) {
+    const original = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 1800);
+  }
+</script>
+
+</body>
+</html>
